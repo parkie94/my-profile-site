@@ -3,6 +3,7 @@ node_modules/
 
 # 빌드 결과물 / 로그
 dist/
+build/
 *.log
 npm-debug.log*
 
@@ -10,9 +11,13 @@ npm-debug.log*
 .env
 .env.*
 
+# Claude Code 로컬 설정
+.claude/settings.local.json
+
 # OS 및 에디터 생성 파일
 .DS_Store
 Thumbs.db
 .vscode/
 .idea/
 *.swp
+*~
