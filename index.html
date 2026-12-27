@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="박용민 - Aerodynamic 버추얼 개발 엔지니어 프로필" />
+  <title>박용민 | Aerodynamic 버추얼 개발 엔지니어</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: { 950: '#050b18', 900: '#0a1628', 800: '#10213b', 700: '#18305a' },
+            accent: { DEFAULT: '#38bdf8', dark: '#0ea5e9' }
+          },
+          fontFamily: {
+            sans: ['Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-navy-950 text-slate-200 font-sans antialiased">
+
+  <!-- ===== 헤더 / 네비게이션 ===== -->
+  <header id="site-header" class="fixed inset-x-0 top-0 z-50 transition-all duration-300">
+    <nav class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4" aria-label="주 메뉴">
+      <a href="#top" class="text-lg font-bold tracking-tight text-white">
+        박용민<span class="text-accent">.</span>
+      </a>
+
+      <!-- 데스크톱 메뉴 -->
+      <ul class="hidden items-center gap-8 md:flex">
+        <li><a href="#about" class="nav-link text-sm text-slate-300 hover:text-white">소개</a></li>
+        <li><a href="#skills" class="nav-link text-sm text-slate-300 hover:text-white">기술 스택</a></li>
+        <li><a href="#projects" class="nav-link text-sm text-slate-300 hover:text-white">프로젝트</a></li>
+        <li><a href="#contact" class="nav-link text-sm text-slate-300 hover:text-white">연락처</a></li>
+      </ul>
+
+      <!-- 모바일 햄버거 버튼 -->
+      <button id="menu-toggle" type="button"
+        class="flex h-10 w-10 items-center justify-center rounded-lg text-white md:hidden"
+        aria-controls="mobile-menu" aria-expanded="false" aria-label="메뉴 열기">
+        <span class="sr-only">메뉴</span>
+        <svg id="icon-open" class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <svg id="icon-close" class="hidden h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M6 18L18 6" />
+        </svg>
+      </button>
+    </nav>
+
+    <!-- 모바일 메뉴 패널 -->
+    <div id="mobile-menu" class="hidden border-t border-white/10 bg-navy-900/95 backdrop-blur md:hidden">
+      <ul class="flex flex-col px-6 py-4">
+        <li><a href="#about" class="mobile-link block py-3 text-slate-200">소개</a></li>
+        <li><a href="#skills" class="mobile-link block py-3 text-slate-200">기술 스택</a></li>
+        <li><a href="#projects" class="mobile-link block py-3 text-slate-200">프로젝트</a></li>
+        <li><a href="#contact" class="mobile-link block py-3 text-slate-200">연락처</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ===== Hero ===== -->
+    <section class="relative flex min-h-screen items-center overflow-hidden px-6 pt-24">
+      <!-- 배경: 공기 흐름(유선) 애니메이션 -->
+      <div class="streamlines pointer-events-none absolute inset-0" aria-hidden="true">
+        <svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" class="h-full w-full">
+          <path class="flow flow-1" d="M-50 260 C 200 120, 400 420, 620 300 S 1000 180, 1250 280" />
+          <path class="flow flow-2" d="M-50 340 C 220 220, 420 500, 640 380 S 1020 260, 1250 360" />
+          <path class="flow flow-3" d="M-50 420 C 240 300, 440 580, 660 460 S 1040 340, 1250 440" />
+          <path class="flow flow-4" d="M-50 500 C 260 380, 460 660, 680 540 S 1060 420, 1250 520" />
+          <path class="flow flow-5" d="M-50 180 C 180 60, 380 320, 600 220 S 980 100, 1250 200" />
+          <!-- 차체 실루엣 (단순화) -->
+          <!-- 세단 측면 형상 -->
+          <path class="body" d="M420 400 L 418 372 C 418 350, 430 340, 460 334 L 500 326 C 530 290, 575 262, 630 258 L 720 256 C 760 256, 785 272, 810 304 L 862 326 C 890 334, 904 348, 904 372 L 906 398 C 906 414, 896 424, 880 424 L 448 424 C 430 424, 420 416, 420 400 Z" />
+          <path class="body" d="M505 330 C 530 298, 570 282, 630 278 L 720 276 C 750 276, 770 290, 790 312 Z" fill="rgba(125,211,252,0.06)" />
+          <circle cx="540" cy="424" r="34" fill="#050b18" stroke="rgba(125,211,252,0.35)" stroke-width="1.5" />
+          <circle cx="790" cy="424" r="34" fill="#050b18" stroke="rgba(125,211,252,0.35)" stroke-width="1.5" />
+        </svg>
+      </div>
+
+      <div class="relative mx-auto w-full max-w-6xl">
+        <p class="reveal mb-4 inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-4 py-1.5 text-sm text-accent">
+          <span class="h-2 w-2 rounded-full bg-accent"></span>
+          Aerodynamic Virtual Development
+        </p>
+        <h1 class="reveal text-5xl font-extrabold leading-tight tracking-tight text-white md:text-7xl">
+          박용민
+        </h1>
+        <p class="reveal mt-4 text-xl font-medium text-slate-300 md:text-2xl">
+          Aerodynamic 버추얼 개발 엔지니어
+        </p>
+        <p class="reveal mt-6 max-w-2xl text-base leading-relaxed text-slate-400 md:text-lg">
+          차량 역학(Vehicle Dynamics) 개발 6년, Aerodynamic 버추얼 개발 18년.
+          전산유체역학(CFD)을 활용해 차량 공력 성능을 예측하고 개발 과정을 앞당기는 일을 해 왔습니다.
+        </p>
+        <div class="reveal mt-10 flex flex-wrap gap-4">
+          <a href="#contact" class="rounded-lg bg-accent px-6 py-3 font-semibold text-navy-950 transition hover:bg-accent-dark hover:text-white">
+            연락하기
+          </a>
+          <a href="#projects" class="rounded-lg border border-white/20 px-6 py-3 font-semibold text-white transition hover:border-accent hover:text-accent">
+            프로젝트 보기
+          </a>
+        </div>
+      </div>
+
+      <a href="#about" class="absolute bottom-8 left-1/2 -translate-x-1/2 text-slate-500 transition hover:text-accent" aria-label="아래로 스크롤">
+        <svg class="scroll-bounce h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+        </svg>
+      </a>
+    </section>
+
+    <!-- ===== 소개 (성과 카드) ===== -->
+    <section id="about" class="scroll-mt-24 px-6 py-24">
+      <div class="mx-auto max-w-6xl">
+        <p class="reveal text-sm font-semibold uppercase tracking-widest text-accent">About</p>
+        <h2 class="reveal mt-2 text-3xl font-bold text-white md:text-4xl">주요 경력과 성과</h2>
+        <p class="reveal mt-4 max-w-2xl text-slate-400">
+          차량 개발의 여러 단계에서 공력 해석과 시뮬레이션 기술을 쌓아 왔습니다.
+        </p>
+
+        <div class="mt-14 grid grid-cols-2 gap-6 lg:grid-cols-4">
+          <article class="reveal card-hover rounded-2xl border border-white/10 bg-navy-800/60 p-6">
+            <p class="text-4xl font-extrabold text-white">
+              <span class="counter" data-target="6">0</span><span class="text-accent">년</span>
+            </p>
+            <h3 class="mt-3 font-semibold text-slate-100">Vehicle Dynamics 개발</h3>
+            <p class="mt-1 text-sm text-slate-400">차량 역학 개발 경력</p>
+          </article>
+
+          <article class="reveal card-hover rounded-2xl border border-white/10 bg-navy-800/60 p-6">
+            <p class="text-4xl font-extrabold text-white">
+              <span class="counter" data-target="18">0</span><span class="text-accent">년</span>
+            </p>
+            <h3 class="mt-3 font-semibold text-slate-100">Aerodynamic 버추얼 개발</h3>
+            <p class="mt-1 text-sm text-slate-400">공력 가상 개발 경력</p>
+          </article>
+
+          <article class="reveal card-hover rounded-2xl border border-white/10 bg-navy-800/60 p-6">
+            <p class="text-4xl font-extrabold text-white">
+              <span class="counter" data-target="20">0</span><span class="text-accent">건</span>
+            </p>
+            <h3 class="mt-3 font-semibold text-slate-100">특허 출원 및 등록</h3>
+            <p class="mt-1 text-sm text-slate-400">출원 및 등록 특허</p>
+          </article>
+
+          <article class="reveal card-hover rounded-2xl border border-white/10 bg-navy-800/60 p-6">
+            <p class="text-4xl font-extrabold text-white">
+              <span class="counter" data-target="10">0</span><span class="text-accent">건</span>
+            </p>
+            <h3 class="mt-3 font-semibold text-slate-100">SCI급 논문</h3>
+            <p class="mt-1 text-sm text-slate-400">국제 학술지 발표</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 기술 스택 ===== -->
+    <section id="skills" class="scroll-mt-24 border-y border-white/5 bg-navy-900/50 px-6 py-24">
+      <div class="mx-auto max-w-6xl">
+        <p class="reveal text-sm font-semibold uppercase tracking-widest text-accent">Tech Stack</p>
+        <h2 class="reveal mt-2 text-3xl font-bold text-white md:text-4xl">기술 스택</h2>
+
+        <div class="mt-12 grid gap-6 md:grid-cols-3">
+          <div class="reveal card-hover rounded-2xl border border-white/10 bg-navy-800/60 p-8">
+            <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-orange-500/15 text-lg font-bold text-orange-400">H</div>
+            <h3 class="text-xl font-semibold text-white">HTML</h3>
+            <p class="mt-2 text-sm text-slate-400">시맨틱 마크업으로 구조를 잡습니다.</p>
+          </div>
+          <div class="reveal card-hover rounded-2xl border border-white/10 bg-navy-800/60 p-8">
+            <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-sky-500/15 text-lg font-bold text-sky-400">C</div>
+            <h3 class="text-xl font-semibold text-white">CSS</h3>
+            <p class="mt-2 text-sm text-slate-400">Tailwind CSS로 반응형 디자인을 만듭니다.</p>
+          </div>
+          <div class="reveal card-hover rounded-2xl border border-white/10 bg-navy-800/60 p-8">
+            <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-yellow-400/15 text-lg font-bold text-yellow-300">JS</div>
+            <h3 class="text-xl font-semibold text-white">JavaScript</h3>
+            <p class="mt-2 text-sm text-slate-400">인터랙션과 동적 화면 동작을 구현합니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 프로젝트 / 포트폴리오 (카드) ===== -->
+    <section id="projects" class="scroll-mt-24 px-6 py-24">
+      <div class="mx-auto max-w-6xl">
+        <p class="reveal text-sm font-semibold uppercase tracking-widest text-accent">Projects</p>
+        <h2 class="reveal mt-2 text-3xl font-bold text-white md:text-4xl">프로젝트 / 포트폴리오</h2>
+
+        <div class="mt-12 grid gap-8 md:grid-cols-2">
+          <!-- 카드 1: Aerodynamics -->
+          <article class="reveal card-hover group overflow-hidden rounded-2xl border border-white/10 bg-navy-800/60">
+            <div class="relative h-56 overflow-hidden bg-gradient-to-br from-navy-700 to-navy-900">
+              <svg viewBox="0 0 400 220" class="h-full w-full" aria-hidden="true">
+                <defs>
+                  <linearGradient id="g1" x1="0" x2="1">
+                    <stop offset="0" stop-color="#38bdf8" stop-opacity="0" />
+                    <stop offset="0.5" stop-color="#38bdf8" stop-opacity="0.9" />
+                    <stop offset="1" stop-color="#38bdf8" stop-opacity="0" />
+                  </linearGradient>
+                </defs>
+                <g fill="none" stroke="url(#g1)" stroke-width="2">
+                  <path d="M-10 80 C 80 40, 160 120, 240 80 S 380 40, 420 70" />
+                  <path d="M-10 110 C 80 70, 160 150, 240 110 S 380 70, 420 100" />
+                  <path d="M-10 140 C 80 100, 160 180, 240 140 S 380 100, 420 130" />
+                  <path d="M-10 170 C 80 130, 160 210, 240 170 S 380 130, 420 160" />
+                </g>
+                <!-- 세단 측면 형상 -->
+                <path d="M100 132 L 98 118 C 98 110, 104 106, 116 103 L 138 98 C 152 80, 172 72, 200 71 L 250 71 C 268 72, 280 82, 290 96 L 310 104 C 318 108, 322 114, 322 122 L 322 132 Z" fill="#0ea5e9" fill-opacity="0.35" stroke="#7dd3fc" stroke-width="1.5" />
+                <circle cx="140" cy="134" r="13" fill="#0a1628" stroke="#7dd3fc" stroke-width="1.5" />
+                <circle cx="280" cy="134" r="13" fill="#0a1628" stroke="#7dd3fc" stroke-width="1.5" />
+              </svg>
+              <span class="absolute left-4 top-4 rounded-full bg-accent/15 px-3 py-1 text-xs font-medium text-accent">Aerodynamics</span>
+            </div>
+            <div class="p-8">
+              <h3 class="text-2xl font-bold text-white">Aerodynamics</h3>
+              <p class="mt-3 leading-relaxed text-slate-400">
+                차량 주위의 공기 흐름을 분석해 항력(Drag)과 양력, 공력 소음 등 공력 성능을 평가하고 개선하는 업무입니다.
+              </p>
+              <!-- TODO: 실제 프로젝트명, 주요 성과 수치를 여기에 추가하세요 -->
+              <ul class="mt-6 flex flex-wrap gap-2">
+                <li class="rounded-md bg-white/5 px-3 py-1 text-xs text-slate-300">Drag 저감</li>
+                <li class="rounded-md bg-white/5 px-3 py-1 text-xs text-slate-300">공력 성능</li>
+                <li class="rounded-md bg-white/5 px-3 py-1 text-xs text-slate-300">차량 개발</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- 카드 2: CFD -->
+          <article class="reveal card-hover group overflow-hidden rounded-2xl border border-white/10 bg-navy-800/60">
+            <div class="relative h-56 overflow-hidden bg-gradient-to-br from-navy-700 to-navy-900">
+              <svg viewBox="0 0 400 220" class="h-full w-full" aria-hidden="true">
+                <!-- 격자(Mesh) 표현 -->
+                <g stroke="#38bdf8" stroke-opacity="0.35" stroke-width="1" fill="none">
+                  <path d="M40 30 H360 M40 60 H360 M40 90 H360 M40 120 H360 M40 150 H360 M40 180 H360" />
+                  <path d="M70 20 V200 M110 20 V200 M150 20 V200 M190 20 V200 M230 20 V200 M270 20 V200 M310 20 V200 M350 20 V200" />
+                </g>
+                <!-- 유동 등고선 색 점 -->
+                <g>
+                  <circle cx="150" cy="110" r="26" fill="#f97316" fill-opacity="0.35" />
+                  <circle cx="150" cy="110" r="14" fill="#f97316" fill-opacity="0.55" />
+                  <circle cx="250" cy="100" r="32" fill="#22d3ee" fill-opacity="0.25" />
+                  <circle cx="250" cy="100" r="16" fill="#22d3ee" fill-opacity="0.45" />
+                </g>
+              </svg>
+              <span class="absolute left-4 top-4 rounded-full bg-accent/15 px-3 py-1 text-xs font-medium text-accent">CFD</span>
+            </div>
+            <div class="p-8">
+              <h3 class="text-2xl font-bold text-white">Computational Fluid Dynamics</h3>
+              <p class="mt-3 leading-relaxed text-slate-400">
+                전산유체역학(CFD)으로 유동장을 수치 해석합니다. 격자 생성부터 해석 결과 검증까지 버추얼 개발 전 과정에 활용합니다.
+              </p>
+              <!-- TODO: 실제 해석 사례, 검증 결과를 여기에 추가하세요 -->
+              <ul class="mt-6 flex flex-wrap gap-2">
+                <li class="rounded-md bg-white/5 px-3 py-1 text-xs text-slate-300">수치 해석</li>
+                <li class="rounded-md bg-white/5 px-3 py-1 text-xs text-slate-300">격자 생성</li>
+                <li class="rounded-md bg-white/5 px-3 py-1 text-xs text-slate-300">결과 검증</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 연락처 ===== -->
+    <section id="contact" class="scroll-mt-24 border-t border-white/5 bg-navy-900/50 px-6 py-24">
+      <div class="mx-auto max-w-6xl">
+        <p class="reveal text-sm font-semibold uppercase tracking-widest text-accent">Contact</p>
+        <h2 class="reveal mt-2 text-3xl font-bold text-white md:text-4xl">연락처</h2>
+        <p class="reveal mt-4 max-w-2xl text-slate-400">
+          업무 협의, 기술 문의, 공동 연구 등 편하게 연락 주세요.
+        </p>
+
+        <div class="mt-12 grid gap-6 md:grid-cols-2">
+          <a href="mailto:parkie94@hyundai.com"
+            class="reveal card-hover group flex items-center gap-5 rounded-2xl border border-white/10 bg-navy-800/60 p-8">
+            <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-accent/15 text-accent">
+              <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l9 6 9-6M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+            </span>
+            <div class="min-w-0">
+              <p class="text-sm text-slate-400">Email</p>
+              <p class="truncate text-lg font-semibold text-white group-hover:text-accent">parkie94@hyundai.com</p>
+            </div>
+          </a>
+
+          <a href="https://github.com/parkie94" target="_blank" rel="noopener noreferrer"
+            class="reveal card-hover group flex items-center gap-5 rounded-2xl border border-white/10 bg-navy-800/60 p-8">
+            <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-accent/15 text-accent">
+              <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 007.86 10.92c.57.1.78-.25.78-.55v-2c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.16 1.18a10.9 10.9 0 015.76 0c2.19-1.49 3.15-1.18 3.15-1.18.63 1.59.23 2.76.11 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.41-5.26 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.66.79.55A11.5 11.5 0 0023.5 12C23.5 5.65 18.35.5 12 .5z" />
+              </svg>
+            </span>
+            <div class="min-w-0">
+              <p class="text-sm text-slate-400">GitHub</p>
+              <p class="truncate text-lg font-semibold text-white group-hover:text-accent">github.com/parkie94</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-white/5 px-6 py-8 text-center text-sm text-slate-500">
+    © 2026 박용민. All rights reserved.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+/* ===== 배경 공기 흐름(유선) 애니메이션 ===== */
+.streamlines {
+  opacity: 0.9;
+  -webkit-mask-image: radial-gradient(ellipse at center, #000 40%, transparent 80%);
+          mask-image: radial-gradient(ellipse at center, #000 40%, transparent 80%);
+}
+
+.streamlines .flow {
+  fill: none;
+  stroke: #38bdf8;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-dasharray: 120 900;
+  stroke-dashoffset: 0;
+  opacity: 0.45;
+  animation: flow 9s linear infinite;
+}
+
+.streamlines .flow-2 { animation-duration: 11s; animation-delay: -3s; opacity: 0.35; }
+.streamlines .flow-3 { animation-duration: 13s; animation-delay: -6s; opacity: 0.3; }
+.streamlines .flow-4 { animation-duration: 10s; animation-delay: -2s; opacity: 0.25; }
+.streamlines .flow-5 { animation-duration: 12s; animation-delay: -8s; opacity: 0.4; }
+
+.streamlines .body {
+  fill: rgba(14, 165, 233, 0.08);
+  stroke: rgba(125, 211, 252, 0.35);
+  stroke-width: 1.5;
+}
+
+@keyframes flow {
+  from { stroke-dashoffset: 1020; }
+  to   { stroke-dashoffset: -120; }
+}
+
+/* ===== 스크롤 등장 효과 ===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ===== 카드 호버 효과 ===== */
+.card-hover {
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-6px);
+  border-color: rgba(56, 189, 248, 0.45);
+  box-shadow: 0 20px 40px -20px rgba(56, 189, 248, 0.35);
+}
+
+/* ===== 헤더 스크롤 시 배경 ===== */
+#site-header.is-scrolled {
+  background-color: rgba(5, 11, 24, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* ===== 현재 섹션 메뉴 강조 ===== */
+.nav-link {
+  position: relative;
+  transition: color 0.2s ease;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0;
+  height: 2px;
+  background: #38bdf8;
+  transition: width 0.25s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.is-active::after {
+  width: 100%;
+}
+
+.nav-link.is-active {
+  color: #fff;
+}
+
+/* ===== 스크롤 안내 화살표 ===== */
+.scroll-bounce {
+  animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(6px); }
+}
+
+/* ===== 동작 줄이기 설정 ===== */
+@media (prefers-reduced-motion: reduce) {
+  .streamlines .flow,
+  .scroll-bounce {
+    animation: none;
+  }
+  .reveal,
+  .card-hover,
+  .nav-link::after {
+    transition: none;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
